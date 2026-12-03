@@ -24,5 +24,5 @@ module.exports = {
   // Where the forms send their data.
   // '/api/submit' = the included Node server (stores every request, admin page at /admin).
   // On a static host you can paste an external endpoint (e.g. a Formspree URL) instead.
-  formEndpoint: '/api/submit',
+  formEndpoint: process.env.FORM_ENDPOINT || '/api/submit',
 };

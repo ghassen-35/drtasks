@@ -187,6 +187,7 @@
         fields.forEach(function (i) { data[i.name] = i.value.trim(); });
         $$('input[type=checkbox]', form).forEach(function (c) { (data[c.name] = data[c.name] || []); if (c.checked) data[c.name].push(c.value); });
         var payload = { form: form.dataset.form, lang: AR ? 'ar' : 'en', page: location.pathname, website: form.website ? form.website.value : '', fields: data };
+        if (endpoint === 'preview') { status.className = 'fstatus ok'; status.textContent = AR ? 'نسخة معاينة: النموذج سليم، وسيُرسل الطلب فعليًا بعد نشر الموقع على خادمه.' : 'Preview copy: the form is valid; requests are delivered once the site runs on its server.'; return; }
         btn.disabled = true; status.className = 'fstatus'; status.textContent = L.sending;
         fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(payload) })
           .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok || !j.ok) throw j; return j; }); })
