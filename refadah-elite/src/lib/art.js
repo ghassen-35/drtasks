@@ -33,10 +33,13 @@ function dome(cx, base, r) {
 }
 
 // Large hero scene: arcade, domes and minarets at dusk.
-function heroScene(light = false) {
-  const C = light
-    ? { s1: '#fbf7ef', s2: '#F1E8D7', s3: '#e8dcc3', glow: .28, lat: .14, bld: '#f6efe2', bldO: .55, ground: '#ece0c8', arch: .16 }
-    : { s1: '#0e1d2d', s2: '#14283D', s3: '#2a3a4a', glow: .42, lat: .09, bld: '#1d3248', bldO: .35, ground: '#0f1f30', arch: .22 };
+function heroScene(theme = 'dark') {
+  if (theme === true) theme = 'light';
+  const C = {
+    light: { s1: '#fbf7ef', s2: '#F1E8D7', s3: '#e8dcc3', glow: .28, lat: .14, bld: '#f6efe2', bldO: .55, ground: '#ece0c8', arch: .16, line: G, dot: G },
+    dark: { s1: '#0e1d2d', s2: '#14283D', s3: '#2a3a4a', glow: .42, lat: .09, bld: '#1d3248', bldO: .35, ground: '#0f1f30', arch: .22, line: G, dot: G },
+    gold: { s1: '#d9c398', s2: '#c4a66b', s3: '#a8894d', glow: .0, lat: .2, bld: '#c9ad74', bldO: .7, ground: '#9c7f45', arch: .18, line: '#FFFFFF', dot: '#14283D' },
+  }[theme];
   let arches = '';
   for (let i = -1; i < 11; i++) arches += `<path d="${arch(i * 120 + 10, 100, 720, 520)}"/>`;
   let lattice = '';
@@ -45,23 +48,23 @@ function heroScene(light = false) {
   <defs>
     <linearGradient id="hs-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${C.s1}"/><stop offset=".65" stop-color="${C.s2}"/><stop offset="1" stop-color="${C.s3}"/></linearGradient>
     <radialGradient id="hs-glow" cx=".5" cy=".62" r=".55"><stop offset="0" stop-color="${G}" stop-opacity="${C.glow}"/><stop offset="1" stop-color="${G}" stop-opacity="0"/></radialGradient>
-    <linearGradient id="hs-arch" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${G}" stop-opacity="${C.arch}"/><stop offset="1" stop-color="${G}" stop-opacity="0"/></linearGradient>
+    <linearGradient id="hs-arch" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${C.line}" stop-opacity="${C.arch}"/><stop offset="1" stop-color="${G}" stop-opacity="0"/></linearGradient>
   </defs>
   <rect width="1200" height="720" fill="url(#hs-sky)"/>
-  <g fill="none" stroke="${G}" stroke-opacity="${C.lat}" stroke-width="1">${lattice}</g>
+  <g fill="none" stroke="${C.line}" stroke-opacity="${C.lat}" stroke-width="1">${lattice}</g>
   <rect width="1200" height="720" fill="url(#hs-glow)"/>
-  <g fill="${C.bld}" stroke="${G}" stroke-opacity="${C.bldO}" stroke-width="1.2">
+  <g fill="${C.bld}" stroke="${C.line}" stroke-opacity="${C.bldO}" stroke-width="1.2">
     ${minaret(250, 600, 330)}${minaret(934, 600, 330)}
     ${dome(420, 600, 58)}${dome(780, 600, 58)}${dome(600, 600, 118)}
     <path d="M300 600h600v20H300z"/>
   </g>
-  <g fill="none" stroke="${G}" stroke-opacity=".6" stroke-width="1.6">${minaret(250, 600, 330)}${minaret(934, 600, 330)}</g>
-  <circle cx="600" cy="327" r="5" fill="${G}"/>
-  <g fill="${C.ground}" stroke="${G}" stroke-width="1.4" stroke-opacity=".75">
+  <g fill="none" stroke="${C.line}" stroke-opacity=".6" stroke-width="1.6">${minaret(250, 600, 330)}${minaret(934, 600, 330)}</g>
+  <circle cx="600" cy="327" r="5" fill="${C.dot}"/>
+  <g fill="${C.ground}" stroke="${C.line}" stroke-width="1.4" stroke-opacity=".75">
     <path d="M0 720V500h1200v220z" fill="${C.ground}"/>
   </g>
-  <g fill="url(#hs-arch)" stroke="${G}" stroke-width="1.6" stroke-opacity=".85">${arches}</g>
-  <path d="M0 500h1200" stroke="${G}" stroke-opacity=".5"/>
+  <g fill="url(#hs-arch)" stroke="${C.line}" stroke-width="1.6" stroke-opacity=".85">${arches}</g>
+  <path d="M0 500h1200" stroke="${C.line}" stroke-opacity=".5"/>
 </svg>`;
 }
 
