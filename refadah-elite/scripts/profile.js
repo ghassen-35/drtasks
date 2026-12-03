@@ -90,18 +90,18 @@ h2{font-size:22pt;margin-bottom:6px}h3{font-size:11pt;margin-bottom:2px}
 .dk .ci{background:var(--gold);color:var(--n3)}
 .sp{height:12px}
 /* cover */
-.cover{padding:0;background:var(--n3);color:#fff}
+.cover{padding:0;background:var(--ivory);color:var(--navy)}
 .cover .hero-scene,.cover>svg{position:absolute;inset:0;width:100%;height:100%}
-.cover .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,29,45,.82) 0%,rgba(14,29,45,.35) 50%,rgba(14,29,45,.9) 100%)}
+.cover .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(248,243,234,.92) 0%,rgba(248,243,234,.55) 52%,rgba(241,232,215,.2) 100%)}
 .cv{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;text-align:center;padding:34mm 18mm 0}
-.cv .mark{color:#fff}
-.cv .nm{font:600 40pt 'Alexandria',sans-serif;margin-top:12px;line-height:1.3}
-.cv .en{font:800 13pt 'Manrope',sans-serif;letter-spacing:.34em;color:var(--g2);margin-top:4px}
-.cv .pr{margin-top:16px;padding:5px 16px;border:1px solid rgba(179,148,85,.6);border-radius:99px;font-size:10pt;color:var(--g2)}
-.cv h1{color:#fff;font-size:22pt;margin-top:30mm;max-width:150mm;line-height:1.5}
-.cv h1 .gold{color:var(--g2);display:block}
-.cv .ld{color:rgba(255,255,255,.82);max-width:150mm;margin-top:8px;font-size:11pt}
-.cv .mt{position:absolute;bottom:16mm;inset-inline:18mm;text-align:center;color:rgba(255,255,255,.75);font-size:10pt}
+.cv .mark{color:var(--navy)}
+.cv .nm{color:var(--navy);font:600 40pt 'Alexandria',sans-serif;margin-top:12px;line-height:1.3}
+.cv .en{font:800 13pt 'Manrope',sans-serif;letter-spacing:.34em;color:var(--gi);margin-top:4px}
+.cv .pr{margin-top:16px;padding:5px 16px;border:1px solid rgba(179,148,85,.7);border-radius:99px;font-size:10pt;color:var(--gi);background:rgba(255,255,255,.5)}
+.cv h1{color:var(--navy);font-size:22pt;margin-top:30mm;max-width:150mm;line-height:1.5}
+.cv h1 .gold{color:var(--gi);display:block}
+.cv .ld{color:var(--gray);max-width:150mm;margin-top:8px;font-size:11pt}
+.cover .mt{position:absolute;z-index:2;bottom:14mm;inset-inline:30mm;text-align:center;color:var(--navy);font-size:11pt;font-weight:600;background:rgba(248,243,234,.85);border:1px solid rgba(179,148,85,.5);border-radius:99px;padding:6px 14px}
 /* blocks */
 .quote{background:var(--navy) url(${pattern});color:#fff;border-radius:14px;padding:16px 18px;font:${ar ? 600 : 600} 12.5pt/1.7 ${ar ? "'Alexandria'" : "'Manrope'"};margin:12px 0}
 .quote .ico{color:var(--gold);width:20px;height:20px;margin-bottom:6px}
@@ -141,7 +141,7 @@ h2{font-size:22pt;margin-bottom:6px}h3{font-size:11pt;margin-bottom:2px}
 .art-box{background:var(--navy);border-radius:120px 120px 14px 14px;padding:16px;max-width:62mm;margin-inline:auto}
 </style></head><body>
 
-<section class="pg cover">${heroScene()}<div class="shade"></div><div class="cv">${logoMark(96)}<div class="nm">رفادة النخبة</div><div class="en">REFADAH ELITE</div><div class="pr">${l.profile} · ${t.brand.seoTitle}</div>
+<section class="pg cover">${heroScene(true)}<div class="shade"></div><div class="cv">${logoMark(96)}<div class="nm">رفادة النخبة</div><div class="en">REFADAH ELITE</div><div class="pr">${l.profile} · ${t.brand.seoTitle}</div>
 <h1>${hero.title}</h1><p class="ld">${strip(hero.lead)}</p></div><p class="mt">${t.brand.motto}</p></section>
 
 ${pg(`${head(strip(aboutSplit.eyebrow), strip(home.sections[1].title))}
