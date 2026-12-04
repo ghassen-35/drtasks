@@ -152,7 +152,9 @@ h2{font-size:22pt;margin-bottom:6px}h3{font-size:11pt;margin-bottom:2px}
 .nc .chips span{background:transparent;border-color:rgba(179,148,85,.55);color:#fff;font-size:7.6pt;padding:1px 7px}
 .nc .chips{justify-content:center;gap:4px}
 .n0{grid-area:1/1}.n1{grid-area:1/3}.n2{grid-area:2/1}.n3{grid-area:2/3}
-.back{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.back{text-align:center}.bk{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 18mm}
+.back-split{background:#fff}.back-split .bk{bottom:42%;padding-top:10mm}.back-split .band{position:absolute;inset-inline:0;bottom:0;height:42%;overflow:hidden;border-top:3px solid var(--gold)}.back-split .band svg{position:absolute;inset:0;width:100%;height:100%}
+.back-split .mark{color:var(--navy)!important}.back-split .nm{color:var(--navy)!important}.back-split .en{color:var(--gi)!important}.back-split .cl{color:var(--gray)}.back-split .ct{color:var(--navy)!important}.back-split .ct .ico{color:var(--gold)!important}.back-split .pf{display:none}.back-split .mt{inset-inline:30mm!important;bottom:14mm!important;color:#fff!important;font-size:11pt;font-weight:600;background:rgba(14,29,45,.8);border:1px solid rgba(179,148,85,.6);border-radius:99px;padding:6px 14px}
 .back .mark{color:#fff}.back .nm{font:600 30pt 'Alexandria';color:#fff;margin-top:10px}.back .en{font:800 11pt 'Manrope';letter-spacing:.32em;color:var(--g2)}
 .back .cl{margin-top:16mm;max-width:130mm;font-size:11pt}.back .ct{margin-top:8mm;display:grid;gap:6px;font-size:11pt;color:#fff}.back .ct span{display:flex;gap:8px;align-items:center;justify-content:center}.back .ct .ico{color:var(--g2)}
 .art-box{background:var(--navy);border-radius:120px 120px 14px 14px;padding:16px;max-width:62mm;margin-inline:auto}
@@ -214,10 +216,10 @@ ${pg(`${head(strip(coopHero.eyebrow), strip(coopHero.title), strip(coopHero.lead
 ${cards(coopCards.items, 3)}<div class="sp"></div>
 <h3 style="margin-bottom:8px">${strip(coopSteps.title)}</h3><div class="steps" style="grid-template-columns:repeat(4,1fr)">${coopSteps.items.map((s, i) => `<div class="st"><span class="n">${i + 1}</span><div><h3>${s.title}</h3><p>${s.text}</p></div></div>`).join('')}</div>`, 'iv')}
 
-<section class="pg dk back">${logoMark(90)}<div class="nm">رفادة النخبة</div><div class="en">REFADAH ELITE</div>
+<section class="pg back ${COVER === 'split' ? 'back-split' : 'dk'}">${COVER === 'split' ? `<div class="band">${heroScene('dark')}</div>` : ''}<div class="bk">${logoMark(90)}<div class="nm">رفادة النخبة</div><div class="en">REFADAH ELITE</div>
 <p class="cl">${l.contactLead}</p>
 <div class="ct">${site ? `<span>${icon('globe')}<span dir="ltr">${site}</span></span>` : ''}${c.email ? `<span>${icon('mail')}<span dir="ltr">${c.email}</span></span>` : ''}${c.phone ? `<span>${icon('phone')}<span dir="ltr">${c.phone}</span></span>` : ''}${(ar ? c.addressAr : c.addressEn) ? `<span>${icon('pin')}<span>${ar ? c.addressAr : c.addressEn}</span></span>` : ''}</div>
-<p class="mt" style="position:absolute;bottom:16mm;inset-inline:18mm;color:var(--g2)">${t.brand.motto}</p></section>
+</div><p class="mt" style="position:absolute;z-index:2;bottom:16mm;inset-inline:18mm;color:var(--g2)">${t.brand.motto}</p></section>
 </body></html>`;
   return html;
 }
